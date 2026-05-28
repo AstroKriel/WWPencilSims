@@ -1,0 +1,74 @@
+##
+## === PACKAGE METADATA
+##
+
+[project]
+name = "ww-pencil-sims"
+version = "0.1.0"
+description = "python utility library for working with pencil-code simulations"
+readme = "README.md"
+authors = [
+  { name = "Neco Kriel", email = "necokriel@gmail.com" }
+]
+requires-python = ">=3.11"
+
+## runtime dependencies (installed automatically with the package)
+dependencies = [
+  "h5py>=3.0.0",
+  "jormi",
+  "numpy>=2.3.2",
+]
+
+[tool.uv.sources]
+jormi = { path = "../jormi", editable = true }
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.39.3",
+    "pytest>=9.0.2",
+]
+
+##
+## === BUILD SYSTEM
+##
+
+## hatchling packages the source into a distributable wheel
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+## point hatchling to the importable source code
+[tool.hatch.build]
+sources = ["src"]
+
+## explicit package path required: project name uses dashes (ww-pencil-sims) but
+## the source directory uses underscores (ww_pencil_sims); hatchling cannot reliably
+## auto-detect this mapping
+[tool.hatch.build.targets.wheel]
+packages = ["src/ww_pencil_sims"]
+
+##
+## === TYPE CHECKER (basedpyright)
+##
+
+## for full config reference: https://docs.basedpyright.com/v1.20.0/configuration/config-files/
+[tool.pyright]
+
+## which directories to lint under
+include = [
+    "src",
+]
+## where to look when resolving imports
+extraPaths = ["src"]
+
+## --- rules to enforce
+reportMissingImports = true
+reportMissingTypeStubs = false  # third-party packages rarely ship stubs
+
+## --- rules to suppress
+reportUnknownVariableType = "none"  # cascade from h5py returning Any; h5py ships partial stubs
+reportUnknownMemberType = "none"  # cascade from h5py returning Any
+reportUnknownArgumentType = "none"  # cascade from h5py returning Any
+reportAny = "none"  # cascade from h5py returning Any
+reportUnusedCallResult = "none"  # validate_types.ensure_* called for side effects only
+reportImplicitStringConcatenation = "none"  # multi-line f-string error messages are intentional

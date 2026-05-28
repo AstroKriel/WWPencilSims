@@ -1,0 +1,5 @@
+## ignore extraneous artefacts
+.DS_Store
+__pycache__/
+dist/
+.venv/
