@@ -52,7 +52,7 @@ packages = ["src/ww_pencil_sims"]
 ##
 
 ## for full config reference: https://docs.basedpyright.com/v1.20.0/configuration/config-files/
-[tool.pyright]
+[tool.basedpyright]
 
 ## which directories to lint under
 include = [
@@ -69,6 +69,8 @@ reportMissingTypeStubs = false  # third-party packages rarely ship stubs
 reportUnknownVariableType = "none"  # cascade from h5py returning Any; h5py ships partial stubs
 reportUnknownMemberType = "none"  # cascade from h5py returning Any
 reportUnknownArgumentType = "none"  # cascade from h5py returning Any
+reportExplicitAny = "none"
 reportAny = "none"  # cascade from h5py returning Any
+reportImplicitOverride = "none"
 reportUnusedCallResult = "none"  # validate_types.ensure_* called for side effects only
 reportImplicitStringConcatenation = "none"  # multi-line f-string error messages are intentional
