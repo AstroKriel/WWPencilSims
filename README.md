@@ -1,4 +1,4 @@
-# Working With Pencil Sims
+# Working With Pencil Simulations
 
 `ww_pencil_sims` loads [Pencil Code](https://github.com/pencil-code/pencil-code) snapshots into [jormi](https://github.com/AstroKriel/PythonHelpers) field types. It reads both HDF5 and Fortran-binary output, and picks the right reader for each run.
 
