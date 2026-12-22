@@ -4,10 +4,9 @@
 
 ## Getting set up
 
-`ww_pencil_sims` installs `jormi` from the folder next to it, so it is meant to be used as a submodule within [Asgard](https://github.com/AstroKriel/Asgard).
-
 ```bash
-cd Asgard/sindri/submodules/ww-pencil-sims
+git clone git@github.com:AstroKriel/WWPencilSims.git
+cd WWPencilSims
 uv sync
 ```
 
