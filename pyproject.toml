@@ -48,6 +48,14 @@ sources = ["src"]
 packages = ["src/ww_pencil_sims"]
 
 ##
+## === TEST RUNNER (pytest)
+##
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["utests"]
+
+##
 ## === TYPE CHECKER (basedpyright)
 ##
 
@@ -57,6 +65,7 @@ packages = ["src/ww_pencil_sims"]
 ## which directories to lint under
 include = [
     "src",
+    "utests",
 ]
 ## where to look when resolving imports
 extraPaths = ["src"]
