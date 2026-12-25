@@ -12,10 +12,11 @@ import numpy
 
 ## personal
 from jormi.ww_fields import cartesian_axes
-from jormi.ww_fields.fields_3d import (
+from jormi.ww_fields.uniform_grid.fields_3d import (
     domain_models,
     field_models,
 )
+from jormi.ww_types import bounds_types
 from jormi.ww_validation import validate_types
 
 ## local
@@ -39,7 +40,7 @@ class PencilSnapshot:
     verbose: bool
     _backend: _backend_protocol.SnapshotBackend
     _sim_time: float | None
-    _udomain_3d: domain_models.UniformDomain_3D | None
+    _uniform_grid_domain_3d: domain_models.UniformGridDomain_3D | None
 
     def __init__(
         self,
@@ -68,7 +69,7 @@ class PencilSnapshot:
                 sim_dir=self.sim_dir,
             )
         self._sim_time = None
-        self._udomain_3d = None
+        self._uniform_grid_domain_3d = None
 
     ##
     ## --- PROBE SNAPSHOT
@@ -95,18 +96,22 @@ class PencilSnapshot:
 
     def load_3d_uniform_domain(
         self,
-    ) -> domain_models.UniformDomain_3D:
+    ) -> domain_models.UniformGridDomain_3D:
         """Return uniform domain metadata: bounds, resolution, periodicity; cached after first read."""
-        if self._udomain_3d is not None:
-            return self._udomain_3d
+        if self._uniform_grid_domain_3d is not None:
+            return self._uniform_grid_domain_3d
         raw_domain = self._backend.read_domain()
-        udomain_3d = domain_models.UniformDomain_3D(
+        uniform_grid_domain_3d = domain_models.UniformGridDomain_3D(
             periodicity=raw_domain.periodicity,
             resolution=raw_domain.resolution,
-            domain_bounds=raw_domain.domain_bounds,
+            domain_bounds=(
+                bounds_types.StrictlyIncreasingBounds(*raw_domain.domain_bounds[0]),
+                bounds_types.StrictlyIncreasingBounds(*raw_domain.domain_bounds[1]),
+                bounds_types.StrictlyIncreasingBounds(*raw_domain.domain_bounds[2]),
+            ),
         )
-        self._udomain_3d = udomain_3d
-        return udomain_3d
+        self._uniform_grid_domain_3d = uniform_grid_domain_3d
+        return uniform_grid_domain_3d
 
     ##
     ## --- CORE FIELD LOADERS
@@ -128,10 +133,10 @@ class PencilSnapshot:
             param_name="latex_label",
         )
         sarray_3d = self._backend.read_3d_sarray(field_name=field_name)
-        udomain_3d = self.load_3d_uniform_domain()
+        uniform_grid_domain_3d = self.load_3d_uniform_domain()
         return field_models.ScalarField_3D.from_3d_sarray(
             sarray_3d=sarray_3d,
-            udomain_3d=udomain_3d,
+            uniform_grid_domain_3d=uniform_grid_domain_3d,
             field_name=field_name,
             latex_label=latex_label,
             sim_time=self.sim_time,
@@ -164,10 +169,10 @@ class PencilSnapshot:
             [grouped_sarrays[comp_axis] for comp_axis in cartesian_axes.DEFAULT_3D_AXES_ORDER],
             axis=0,
         )
-        udomain_3d = self.load_3d_uniform_domain()
+        uniform_grid_domain_3d = self.load_3d_uniform_domain()
         return field_models.VectorField_3D.from_3d_varray(
             varray_3d=varray_3d,
-            udomain_3d=udomain_3d,
+            uniform_grid_domain_3d=uniform_grid_domain_3d,
             sim_time=self.sim_time,
             field_name=field_name,
             latex_label=latex_label,

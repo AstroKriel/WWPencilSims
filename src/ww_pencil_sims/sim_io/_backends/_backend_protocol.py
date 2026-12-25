@@ -23,7 +23,7 @@ class RawDomain:
     """Raw domain metadata returned by a backend, before jormi wrapping.
 
     Backends return this plain struct so they stay decoupled from jormi field models;
-    `PencilSnapshot` converts it into a `domain_models.UniformDomain_3D`.
+    `PencilSnapshot` converts it into a `domain_models.UniformGridDomain_3D`.
     """
 
     resolution: tuple[int, int, int]
