@@ -11,13 +11,12 @@ from pathlib import Path
 import numpy
 
 ## personal
+from heimdall import bounds_types, validate_types
 from jormi.ww_fields import cartesian_axes
 from jormi.ww_fields.uniform_grid.fields_3d import (
     domain_models,
     field_models,
 )
-from jormi.ww_types import bounds_types
-from jormi.ww_validation import validate_types
 
 ## local
 from . import find_snapshots
